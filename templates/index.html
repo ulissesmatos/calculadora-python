@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0f3460;
+            border: 1px solid #1e4a8a;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4f8ef7;
+        }
+
+        .operacoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .operacoes input[type="radio"] {
+            display: none;
+        }
+
+        .operacoes label {
+            background: #0f3460;
+            border: 1px solid #1e4a8a;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            margin: 0;
+        }
+
+        .operacoes input[type="radio"]:checked + label {
+            background: #4f8ef7;
+            border-color: #4f8ef7;
+            color: #fff;
+        }
+
+        .operacoes label:hover {
+            border-color: #4f8ef7;
+            color: #e2e8f0;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: #4f8ef7;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background: #3a7bd5;
+        }
+
+        .resultado {
+            margin-top: 24px;
+            padding: 18px;
+            background: #0f3460;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #4f8ef7;
+        }
+
+        .resultado span {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .resultado strong {
+            display: block;
+            color: #e2e8f0;
+            font-size: 2rem;
+            margin-top: 4px;
+        }
+
+        .erro {
+            margin-top: 24px;
+            padding: 16px;
+            background: #3b1b1b;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #f87171;
+            color: #f87171;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora</h1>
+
+        <form action="/calcular" method="POST">
+            <div class="campo">
+                <label for="num1">Primeiro número</label>
+                <input type="text" id="num1" name="num1"
+                       value="{{ num1 if num1 is defined else '' }}"
+                       placeholder="Ex: 10" required>
+            </div>
+
+            <div class="campo">
+                <label for="num2">Segundo número</label>
+                <input type="text" id="num2" name="num2"
+                       value="{{ num2 if num2 is defined else '' }}"
+                       placeholder="Ex: 5" required>
+            </div>
+
+            <div class="campo">
+                <label>Operação</label>
+                <div class="operacoes">
+                    <input type="radio" name="operacao" id="soma" value="soma"
+                           {% if operacao is not defined or operacao == 'soma' %}checked{% endif %}>
+                    <label for="soma">+</label>
+
+                    <input type="radio" name="operacao" id="subtracao" value="subtracao"
+                           {% if operacao is defined and operacao == 'subtracao' %}checked{% endif %}>
+                    <label for="subtracao">−</label>
+
+                    <input type="radio" name="operacao" id="multiplicacao" value="multiplicacao"
+                           {% if operacao is defined and operacao == 'multiplicacao' %}checked{% endif %}>
+                    <label for="multiplicacao">×</label>
+
+                    <input type="radio" name="operacao" id="divisao" value="divisao"
+                           {% if operacao is defined and operacao == 'divisao' %}checked{% endif %}>
+                    <label for="divisao">÷</label>
+                </div>
+            </div>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        {% if resultado is not none and resultado is not undefined %}
+        <div class="resultado">
+            <span>Resultado</span>
+            <strong>{{ resultado }}</strong>
+        </div>
+        {% endif %}
+
+        {% if erro %}
+        <div class="erro">{{ erro }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
